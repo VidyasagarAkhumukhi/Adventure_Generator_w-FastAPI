@@ -6,13 +6,10 @@ class StoryOptionsSchema(BaseModel):
     text: str
     node_id: Optional[int] = None
 
-
-
 class StoryNodeBase(BaseModel):
     content: str
     is_ending: bool = False
     is_winning_ending: bool = False
-
 
 class CompleteStoryNodeResponse(StoryNodeBase):
     id: int
@@ -20,7 +17,6 @@ class CompleteStoryNodeResponse(StoryNodeBase):
 
     class Config:
         from_attributes = True
-
 
 class StoryBase(BaseModel):
     title: str
