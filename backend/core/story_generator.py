@@ -18,7 +18,7 @@ class StoryGenerator:
         api_key = os.getenv("GOOGLE_API_KEY")
         return ChatGoogleGenerativeAI(
             model="gemini-3.8-flash",
-            google_api_key=api_key
+            google_api_key=api_key,
             temperature=0.7,
         )
 
