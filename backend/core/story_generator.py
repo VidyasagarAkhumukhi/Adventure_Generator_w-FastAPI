@@ -9,16 +9,13 @@ from core.prompts import STORY_PROMPT
 from models.story import Story, StoryNode
 from core.models import StoryLLMResponse, StoryNodeLLM
 
-import os
-from dotenv import load_dotenv
 
 class StoryGenerator:
     @classmethod
     def _get_llm(cls):
-        api_key = os.getenv("GOOGLE_API_KEY")
         return ChatGoogleGenerativeAI(
-            model="gemini-3.8-flash",
-            google_api_key=api_key,
+            model="gemini-3.5-flash-lite",
+            api_key=settings.GOOGLE_API_KEY,
             temperature=0.7,
         )
 
@@ -37,6 +34,13 @@ class StoryGenerator:
         response_text = raw_response
         if hasattr(raw_response, "content"):
             response_text = raw_response.content
+
+        if isinstance(response_text, list):
+            response_text = "".join(
+                block.get("text", "") if isinstance(block, dict) else str(block)
+                for block in response_text
+                if not isinstance(block, dict) or block.get("type") == "text"
+            )
 
         story_structure = story_parser.parse(response_text)
 
